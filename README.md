@@ -1,3 +1,7 @@
+# Paperdesk
+
+A free, browser-based PDF workspace built on BentoPDF v2.8.12. [Open Paperdesk](https://shubhmboghara.github.io/paperdesk/). Full source is available under the included AGPL-3.0 license. The GitHub Pages build uses SIMPLE_MODE=true and BASE_URL=/paperdesk/. Some tools download additional browser engines or language files on first use.
+
 <p align="center"><img src="public/images/favicon-no-bg.svg" width="80"></p>
 <h1 align="center">BentoPDF</h1>
 <h3 align="center">💖 Thank You to Our Sponsors</h3>
@@ -1323,3 +1327,4 @@ BentoPDF wouldn't be possible without the amazing open-source tools and librarie
 > AGPL-licensed libraries are not bundled in BentoPDF's source code. They are loaded at runtime from CDN (pre-configured) and can be overridden via environment variables or Advanced Settings.
 
 Your work inspires and empowers developers everywhere. Thank you for making open-source amazing!
+
