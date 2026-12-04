@@ -86,28 +86,9 @@
     <main>
       <a href="../">Paperdesk / All tools</a>
       <h1>Document tools</h1>
-      <form>
-        <label for="tool">Choose a tool</label
-        ><select id="tool">
-          <option value="pptx">PDF to PowerPoint</option>
-          <option value="rename">Rename from page text</option>
-          <option value="text">Split by page text</option>
-          <option value="size">Split by file size</option>
-          <option value="flip">Mirror pages</option>
-          <option value="html">HTML to PDF</option>
-        </select>
-        <p id="hint"></p>
-        <label for="file">Document</label
-        ><input type="file" id="file" required />
-        <div id="extra" hidden>
-          <label id="optionLabel" for="option"></label><input id="option" />
-        </div>
-        <p><button id="run">Process document</button></p>
-        <p id="status" role="status"></p>
-        <a id="download" hidden>Download result</a>
-      </form>
-      <div id="preview"></div>
+      <div id="workbench-app"></div>
     </main>
-    <script type="module" src="./tools.js"></script>
+    <script type="module" src="../src/js/document-tools.jsx"></script>
   </body>
 </html>
+

@@ -798,6 +798,7 @@ export default defineConfig(({ command }) => {
     build: {
       rollupOptions: {
         input: {
+          documentTools: resolve(__dirname, 'workbench/index.html'),
           main:
             process.env.SIMPLE_MODE === 'true'
               ? resolve(__dirname, 'simple-index.html')
@@ -1071,4 +1072,5 @@ export default defineConfig(({ command }) => {
     },
   };
 });
+
 
