@@ -450,7 +450,7 @@ export async function refreshMergeUI() {
   const processBtn = document.getElementById(
     'process-btn'
   ) as HTMLButtonElement;
-  if (processBtn) processBtn.disabled = false;
+  if (processBtn) processBtn.disabled = true;
 
   const wasInPageMode = mergeState.activeMode === 'page';
 
@@ -494,6 +494,7 @@ export async function refreshMergeUI() {
   if (!fileModeBtn || !pageModeBtn || !filePanel || !pagePanel || !fileList)
     return;
 
+  if (processBtn) processBtn.disabled = false;
   fileList.textContent = ''; // Clear list safely
   (state.files as File[]).forEach((f, index) => {
     const fileKey = `${index}_${f.name}`;
@@ -713,3 +714,4 @@ onPageReady(() => {
     });
   }
 });
+
