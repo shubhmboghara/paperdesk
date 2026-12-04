@@ -1,0 +1,17 @@
+body.paper-editor{background:#fff;color:#20332e;font:1rem/1.5 "Inter",system-ui,sans-serif;margin:0}
+.ed-nav{height:4.3rem;display:flex;align-items:center;gap:3rem;padding:0 clamp(1rem,5vw,5rem);border-bottom:1px solid #dde5e0;background:white}
+.ed-brand{font-size:1.3rem;font-weight:750;letter-spacing:-.055em;display:flex;align-items:center;gap:.5rem}
+.ed-mark{background:#187553;color:white;padding:.04rem .55rem;border-radius:.4rem;font-family:Georgia,serif;font-style:italic}
+.ed-nav nav{display:flex;gap:clamp(.75rem,3vw,2rem);font-size:.95rem}.ed-nav a:hover,.ed-footer a:hover,.ed-textlink:hover{text-decoration:underline}
+.ed-main{min-height:calc(100svh - 8.8rem)}.ed-start{text-align:center;padding:clamp(4rem,12vh,8rem) 1rem 4rem;border:2px solid transparent}
+.ed-start.ed-drag{border:2px dashed #168254;background:#f1faf4}
+.ed-start h1{font-size:clamp(2.5rem,6vw,4.25rem);font-weight:680;letter-spacing:-.065em;line-height:1.05;margin:0}
+.ed-description{font-size:clamp(1.05rem,2.5vw,1.4rem);color:#52625b;margin:.85rem 0 2.5rem}
+.ed-upload{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;border-radius:.55rem;background:#147852;color:white;padding:.95rem 1.7rem;font-weight:650;font-size:1.1rem;cursor:pointer}.ed-upload:hover{background:#0c6343}
+.ed-upload span{font-size:1.5rem;line-height:1}.ed-blank{display:block;margin:1rem auto 0;color:#236449;text-decoration:underline;cursor:pointer}.ed-note{color:#65736a;margin:2.1rem 0 .5rem;font-size:.95rem}
+.ed-textlink{color:#28684e;font-size:.95rem}.ed-footer{border-top:1px solid #dee5df;padding:1.25rem clamp(1rem,5vw,5rem);display:flex;justify-content:space-between;color:#647269;font-size:.9rem}
+.ed-main:has(#embed-pdf-wrapper:not(.hidden)) .ed-start,.ed-main:has(#embed-pdf-wrapper:not(.hidden))~.ed-footer{display:none}
+#embed-pdf-container{height:calc(100svh - 9rem);min-height:20rem;background:#eef1ef}
+.ed-save{display:flex;justify-content:center;gap:.75rem;padding:.7rem;background:white;border-top:1px solid #dde5e0}.ed-save button{font-size:.95rem;padding:.62rem 1rem}.ed-secondary{border:1px solid #9cafa5;border-radius:.5rem}
+.paper-editor #file-display-area{display:none}
+@media(max-width:520px){.ed-nav{gap:1.2rem}.ed-nav nav{gap:.75rem;font-size:.86rem}.ed-save button{padding:.55rem .8rem}}

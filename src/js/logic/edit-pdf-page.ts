@@ -292,7 +292,7 @@ async function handleFileUpload(e: Event) {
   }
 }
 
-async function handleFiles(files: FileList) {
+export async function handleFiles(files: FileList | File[]) {
   const pdfFiles = Array.from(files).filter(
     (f) => f.type === 'application/pdf'
   );
@@ -580,6 +580,7 @@ async function handleFiles(files: FileList) {
     }
   } catch (error) {
     console.error('Error loading PDF Editor:', error);
+    if (!docManagerPlugin) resetViewer();
     showAlert('Error', 'Failed to load the PDF Editor.');
   } finally {
     hideLoader();
@@ -624,3 +625,4 @@ function addFileEntries(fileDisplayArea: HTMLElement, files: File[]) {
 
   createIcons({ icons });
 }
+

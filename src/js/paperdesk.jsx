@@ -23,7 +23,7 @@ function WorkspaceHeader() {
         </h1>
         <p>Merge, edit, convert and sign documents right in your browser.</p>
         <div className="paper-actions">
-          <a href={base + 'merge-pdf.html'}>Merge PDFs</a>
+          <a href={base + 'edit-pdf.html'}>Open PDF editor</a>
           <a href="#grid-view">Browse tools</a>
         </div>
       </div>
@@ -111,3 +111,4 @@ flushSync(() => {
     <ToolFinder />
   );
 });
+
