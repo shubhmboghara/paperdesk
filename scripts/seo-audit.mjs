@@ -118,6 +118,7 @@ function expectedCanonicalForFile(rel) {
   const canonicalBase = canonicalBasePath();
   if (canonicalBase) segments.push(canonicalBase.replace(/^\//, ''));
   for (const dir of parts) {
+    if (dir === 'workbench') segments.push(dir);
     if (LOCALE_DIRS.has(dir)) {
       if (isPageTranslated(baseName, dir)) segments.push(dir);
     }
@@ -146,7 +147,7 @@ function auditHtml(file, knownSlugs) {
           : href
       ).replace(/\/$/, '');
       if (clean === '') continue;
-      const seg = clean.slice(1);
+      const seg = clean.slice(1).replace(/\.html$/, '');
       if (seg.includes('/')) continue;
       if (LOCALE_DIRS.has(seg) || seg === 'blog' || seg === 'docs') continue;
       if (!knownSlugs.has(seg)) {
@@ -441,3 +442,4 @@ function main() {
 }
 
 main();
+
