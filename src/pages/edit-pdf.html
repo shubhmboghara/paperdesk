@@ -96,10 +96,11 @@
       href="/images/apple-touch-icon.png"
     />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
-  </head>
+  <link rel="stylesheet" href="/src/css/edit-pdf-text.css"></head>
 
   <body class="paper-editor">
-    <div id="editor-app"></div>
+    <div id="uploader"><div id="editor-app"></div></div>
+    {{> content-editor }}
     <div
       id="loader-modal"
       class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50"
@@ -213,4 +214,5 @@
     </script>
   </body>
 </html>
+
 

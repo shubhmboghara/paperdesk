@@ -304,7 +304,7 @@ function relocateAddText() {
   addTextBtn.replaceChildren();
   const icon = document.createElement('i');
   icon.className = 'ph ph-text-t';
-  addTextBtn.appendChild(icon);
+  addTextBtn.append(icon, document.createTextNode('Add text'));
   addTextBtn.classList.add('btn', 'icon');
   addTextBtn.title = trText('Add a text box');
   findBtn.parentElement.insertBefore(addTextBtn, findBtn);
@@ -591,7 +591,7 @@ function setupFallbackFonts(
   );
 }
 
-async function launchEditor(file: File) {
+export async function launchEditor(file: File) {
   if (launching) return;
   launching = true;
   showLoader('Loading PDF Text Editor...');
@@ -1059,3 +1059,4 @@ function initializePage() {
 }
 
 onPageReady(initializePage);
+

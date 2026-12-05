@@ -9183,6 +9183,7 @@ function getZoom() {
 }
 function getDocDescription() {
   const eng = P();
+  /** @type {Record<string, string>} */
   const fields = {};
   if (eng?.doc && eng.metaText) {
     for (const k of [
@@ -9332,6 +9333,44 @@ async function openFile(file, sourceUrl = null, knownBytes) {
   updateChrome();
 }
 
+export async function changePage(action, replacement) {
+  endEdit(true);
+  const engine = P();
+  const page = engine.pageIndex;
+  if (action === "delete" && engine.pageCount === 1) throw Error("Keep at least one page in the document.");
+  const bytes = await engine.saveSpliced();
+  if (!bytes) throw Error("Could not read the current edits.");
+  const { PDFDocument, degrees } = await import("pdf-lib");
+  const doc = await PDFDocument.load(bytes);
+  let target = page;
+  if (action === "blank") {
+    target = page + 1;
+    const current = doc.getPage(page);
+    doc.insertPage(target, [current.getWidth(), current.getHeight()]).setRotation(current.getRotation());
+  } else if (action === "delete") {
+    doc.removePage(page);
+    target = Math.min(page, doc.getPageCount() - 1);
+  } else if (action === "rotate") {
+    const current = doc.getPage(page);
+    current.setRotation(degrees((current.getRotation().angle + 90) % 360));
+  } else if (action === "insert" || action === "replace") {
+    const incoming = await PDFDocument.load(await replacement.arrayBuffer());
+    const pages = await doc.copyPages(incoming, incoming.getPageIndices());
+    if (!pages.length) throw Error("Choose a PDF with at least one page.");
+    target = action === "replace" ? page : page + 1;
+    if (action === "replace") doc.removePage(page);
+    pages.forEach((item, offset) => doc.insertPage(target + offset, item));
+  } else {
+    throw Error("Unknown page action.");
+  }
+  const updated = await doc.save();
+  const sourceName = state.docMeta.name;
+  await openFile(new File([updated], sourceName, {type:"application/pdf"}), null, updated);
+  goToPage(target);
+  pushUndo({bytes, page});
+  state.dirty = true;
+  updateChrome();
+}
 async function saveFile() {
   endEdit(true);
   const incremental = (state.docInfo?.signatures || 0) > 0;
@@ -10263,3 +10302,5 @@ export {
   endEdit,
   saveFile,
 };
+
+

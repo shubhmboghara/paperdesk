@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { handleFiles } from "./logic/edit-pdf-page";
+import { createPortal } from "react-dom";
+import { PageActions } from "./page-actions";
 import "../css/editor-app.css";
 
 const base = import.meta.env.BASE_URL;
@@ -21,7 +22,8 @@ function EditorApp() {
         pdf.addPage([595,842]);
         files = [new File([await pdf.save()], "Untitled.pdf", {type:"application/pdf"})];
       }
-      await handleFiles(files);
+      const {launchEditor} = await import("./logic/edit-pdf-text-page");
+      await launchEditor(files[0]);
     } catch (err) {
       setError(err.message || "Could not open the document.");
     } finally {
@@ -35,23 +37,25 @@ function EditorApp() {
       <nav aria-label="PDF tools"><a href={base+"#grid-view"}>All tools</a><a href={base+"merge-pdf.html"}>Merge</a><a href={base+"compress-pdf.html"}>Compress</a></nav>
     </header>
     <main className="ed-main" onDragOver={e=>{e.preventDefault();setDragging(true);}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget))setDragging(false);}} onDrop={e=>{e.preventDefault();setDragging(false);if(e.dataTransfer.files.length)open(e.dataTransfer.files);}}>
-      <input ref={picker} type="file" id="editor-file" hidden multiple accept="application/pdf,.pdf" onChange={e=>{if(e.target.files.length)open(Array.from(e.target.files));e.target.value="";}}/>
+      <input ref={picker} type="file" id="editor-file" hidden accept="application/pdf,.pdf" onChange={e=>{if(e.target.files.length)open(Array.from(e.target.files));e.target.value="";}}/>
       <section className={"ed-start"+(dragging?" ed-drag":"")}>
         <h1>Online PDF editor</h1>
-        <p className="ed-description">Add text, highlight, sign and annotate your PDF.</p>
+        <p className="ed-description">Click existing text or images to edit them. Add, replace or remove pages.</p>
         <button className="ed-upload" disabled={opening} onClick={()=>picker.current.click()}><span aria-hidden="true">↑</span> Open PDF file</button>
         <button className="ed-blank" disabled={opening} onClick={()=>open()}>Start with a blank document</button>
         <p className="ed-note">{opening?"Opening your document…":"Drop a PDF here. Your file stays on this device."}</p>
-        <a className="ed-textlink" href={base+"edit-pdf-text.html"}>Edit existing PDF text</a>
+        <a className="ed-textlink" href={base+"edit-pdf.html?mode=annotate"}>Highlight, draw or annotate</a>
       </section>
       {error && <p role="alert">{error}</p>}
-      <div id="file-display-area"></div>
-      <div id="embed-pdf-wrapper" className="hidden">
-        <div id="embed-pdf-container"></div>
-        <div className="ed-save"><button className="ed-secondary" onClick={()=>picker.current.click()}>Open another PDF</button><button id="download-edited-pdf" className="ed-upload">Apply changes &amp; download</button></div>
-      </div>
+      {createPortal(<PageActions/>, document.getElementById("page-actions-root"))}
     </main>
     <footer className="ed-footer"><span>Paperdesk</span><a href="https://github.com/shubhmboghara/paperdesk">Source code</a></footer>
   </>;
 }
-createRoot(document.getElementById("editor-app")).render(<EditorApp/>);
+if (new URLSearchParams(location.search).get("mode") === "annotate") {
+  document.getElementById("text-editor-app").remove();
+  import("./annotation-app");
+} else {
+  createRoot(document.getElementById("editor-app")).render(<EditorApp/>);
+}
+
