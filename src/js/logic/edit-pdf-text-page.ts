@@ -756,7 +756,9 @@ function initializePage() {
   const inspector = document.getElementById('inspector');
   const toggleInspector = document.getElementById('toggleInspector');
   if (inspector && toggleInspector) {
-    toggleInspector.classList.add('on');
+    const compactStart = document.body.classList.contains('paper-editor') && window.innerWidth > 768;
+    inspector.classList.toggle('collapsed', compactStart);
+    toggleInspector.classList.toggle('on', !compactStart);
     toggleInspector.addEventListener('click', () => {
       inspector.classList.toggle('collapsed');
       toggleInspector.classList.toggle(
@@ -1059,4 +1061,5 @@ function initializePage() {
 }
 
 onPageReady(initializePage);
+
 
